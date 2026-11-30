@@ -10,7 +10,7 @@ plain='\033[0m'
 
 fixed_version="v2.9.3"
 fixed_release="v2.9.3-cn"
-mirror_repo="V2RaySSR/3x-ui-cn-installer"
+mirror_repo="wert1206/3"
 release_base="https://github.com/${mirror_repo}/releases/download/${fixed_release}"
 raw_base="https://raw.githubusercontent.com/${mirror_repo}/main"
 

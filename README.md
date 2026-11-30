@@ -1,23 +1,23 @@
 <div align="center">
 
 
-复制的作者bash <(curl -fsSL https://raw.githubusercontent.com/V2RaySSR/3x-ui-cn-installer/main/install-cn.sh)
+本项目镜像自原作者仓库：`https://github.com/V2RaySSR/3x-ui-cn-installer`（原作者 V2RaySSR）
 
 # 3x-ui v2.9.3 中文固定版
 
 配合 V2RaySSR 视频教程使用的 3x-ui 中文一键安装脚本。
 
-[![Version](https://img.shields.io/badge/3x--ui-v2.9.3-2f81f7?style=for-the-badge)](https://github.com/V2RaySSR/3x-ui-cn-installer/releases/tag/v2.9.3-cn)
+[![Version](https://img.shields.io/badge/3x--ui-v2.9.3-2f81f7?style=for-the-badge)](https://github.com/wert1206/3/releases/tag/v2.9.3-cn)
 [![Installer](https://img.shields.io/badge/installer-Chinese-238636?style=for-the-badge)](install-cn.sh)
 [![Mode](https://img.shields.io/badge/mode-fixed_version-6e7681?style=for-the-badge)](README.md)
-[![Release](https://img.shields.io/badge/assets-self_hosted-8957e5?style=for-the-badge)](https://github.com/V2RaySSR/3x-ui-cn-installer/releases/tag/v2.9.3-cn)
+[![Release](https://img.shields.io/badge/assets-self_hosted-8957e5?style=for-the-badge)](https://github.com/wert1206/3/releases/tag/v2.9.3-cn)
 
 </div>
 
 ## 一键安装
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/V2RaySSR/3x-ui-cn-installer/main/install-cn.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/wert1206/3/main/install-cn.sh)
 ```
 
 ## 项目说明
@@ -28,7 +28,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/V2RaySSR/3x-ui-cn-installer/
 | 教程时间 | 2026 年 4 月 30 日录制教程时使用的版本 |
 | 安装脚本 | [`install-cn.sh`](install-cn.sh) |
 | 管理菜单 | [`x-ui-cn.sh`](x-ui-cn.sh) |
-| 固定资源 | [`v2.9.3-cn`](https://github.com/V2RaySSR/3x-ui-cn-installer/releases/tag/v2.9.3-cn) |
+| 固定资源 | [`v2.9.3-cn`](https://github.com/wert1206/3/releases/tag/v2.9.3-cn) |
 | 适合用户 | 第一次搭建、正在跟着视频操作的新手朋友 |
 
 这个仓库现在只做一件事：保存并提供视频教程同款的 `3x-ui v2.9.3` 中文固定版。
@@ -55,7 +55,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/V2RaySSR/3x-ui-cn-installer/
 
 ## 固定资源
 
-本仓库已经把 `v2.9.3` 当时发布的安装包保存到自己的 Release 里。安装脚本下载面板时，会从 `V2RaySSR/3x-ui-cn-installer` 自己的 Release 获取资源，不再依赖官方仓库的最新版接口，也不再去官方仓库拉安装脚本或服务文件。
+本仓库已经把 `v2.9.3` 当时发布的安装包保存到自己的 Release 里。安装脚本下载面板时，会从 `wert1206/3` 自己的 Release 获取资源，不再依赖官方仓库的最新版接口，也不再去官方仓库拉安装脚本或服务文件。
 
 Geo 数据文件安装包内已有备份，菜单里的 Geo 更新功能会保留原脚本逻辑，尝试从常用规则项目获取新版数据。这个功能是可选维护项，更新失败不影响面板正常安装和基础使用。
 
