@@ -1,5 +1,8 @@
 <div align="center">
 
+
+复制的作者bash <(curl -fsSL https://raw.githubusercontent.com/V2RaySSR/3x-ui-cn-installer/main/install-cn.sh)
+
 # 3x-ui v2.9.3 中文固定版
 
 配合 V2RaySSR 视频教程使用的 3x-ui 中文一键安装脚本。
