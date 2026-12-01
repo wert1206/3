@@ -563,13 +563,31 @@ prompt_and_setup_ssl() {
 
     local ssl_choice=""
 
+    # 环境变量可直接跳过整个 SSL 流程：XUI_SKIP_SSL=1
+    if [[ "${XUI_SKIP_SSL:-0}" = "1" ]]; then
+        echo -e "${yellow}已跳过 SSL 证书设置（XUI_SKIP_SSL=1），面板使用 http 访问${plain}"
+        SSL_HOST="${server_ip}"
+        SSL_SKIPPED=1
+        return 0
+    fi
+
     echo -e "${yellow}请选择 SSL 证书设置方式：${plain}"
     echo -e "${green}1.${plain} Let's Encrypt 域名证书（90 天有效期，自动续期）"
     echo -e "${green}2.${plain} Let's Encrypt IP 证书（6 天有效期，自动续期）"
     echo -e "${green}3.${plain} 自定义 SSL 证书（使用已有文件路径）"
+    echo -e "${green}4.${plain} 跳过 SSL 证书（先用 http 访问，之后可在面板设置里再配置）"
     echo -e "${blue}注意：${plain} 选项 1 和 2 需要开放 80 端口。选项 3 需要手动填写路径。"
     read -rp "请选择一个选项（默认 2，使用 IP）： " ssl_choice
     ssl_choice="${ssl_choice// /}"  # Trim whitespace
+
+    # 选择 4（或 0 / s / skip）时跳过证书
+    if [[ "$ssl_choice" == "4" || "$ssl_choice" == "0" || "$ssl_choice" == "s" || "$ssl_choice" == "skip" ]]; then
+        echo -e "${yellow}已跳过 SSL 证书设置，面板使用 http 访问${plain}"
+        echo -e "${yellow}之后可访问 http://${server_ip}:${panel_port}/${web_base_path} ，在面板「面板设置」里手动配置证书。${plain}"
+        SSL_HOST="${server_ip}"
+        SSL_SKIPPED=1
+        return 0
+    fi
 
     # Default to 2 (IP cert) if input is empty or invalid (not 1 or 3)
     if [[ "$ssl_choice" != "1" && "$ssl_choice" != "3" ]]; then
@@ -734,13 +752,15 @@ config_after_install() {
 
             echo ""
             echo -e "${green}═══════════════════════════════════════════${plain}"
-            echo -e "${green}     SSL 证书设置（必需）     ${plain}"
+            echo -e "${green}     SSL 证书设置（推荐，可跳过）     ${plain}"
             echo -e "${green}═══════════════════════════════════════════${plain}"
-            echo -e "${yellow}出于安全考虑，所有面板都必须配置 SSL 证书。${plain}"
+            echo -e "${yellow}建议配置 SSL 证书；如暂时没有域名或不方便开放 80 端口，可选 4 跳过。${plain}"
             echo -e "${yellow}Let's Encrypt 现在同时支持域名和 IP 地址！${plain}"
             echo ""
 
             prompt_and_setup_ssl "${config_port}" "${config_webBasePath}" "${server_ip}"
+            local scheme="https"
+            [[ "${SSL_SKIPPED:-0}" = "1" ]] && scheme="http"
 
             # Display final credentials and access information
             echo ""
@@ -751,10 +771,14 @@ config_after_install() {
             echo -e "${green}密码：    ${config_password}${plain}"
             echo -e "${green}端口：        ${config_port}${plain}"
             echo -e "${green}Web 入口路径： ${config_webBasePath}${plain}"
-            echo -e "${green}访问地址：  https://${SSL_HOST}:${config_port}/${config_webBasePath}${plain}"
+            echo -e "${green}访问地址：  ${scheme}://${SSL_HOST}:${config_port}/${config_webBasePath}${plain}"
             echo -e "${green}═══════════════════════════════════════════${plain}"
             echo -e "${yellow}⚠ 重要：请安全保存这些登录信息！${plain}"
-            echo -e "${yellow}⚠ SSL 证书：已启用并配置${plain}"
+            if [[ "${SSL_SKIPPED:-0}" = "1" ]]; then
+                echo -e "${yellow}⚠ SSL 证书：已跳过（当前为 http 访问，建议之后在面板内配置证书）${plain}"
+            else
+                echo -e "${yellow}⚠ SSL 证书：已启用并配置${plain}"
+            fi
         else
             local config_webBasePath=$(gen_random_string 18)
             echo -e "${yellow}Web 入口路径缺失或太短，正在生成新的路径...${plain}"
@@ -770,7 +794,9 @@ config_after_install() {
                 echo -e "${yellow}Let's Encrypt 现在同时支持域名和 IP 地址！${plain}"
                 echo ""
                 prompt_and_setup_ssl "${existing_port}" "${config_webBasePath}" "${server_ip}"
-                echo -e "${green}访问地址：  https://${SSL_HOST}:${existing_port}/${config_webBasePath}${plain}"
+                local scheme2="https"
+                [[ "${SSL_SKIPPED:-0}" = "1" ]] && scheme2="http"
+                echo -e "${green}访问地址：  ${scheme2}://${SSL_HOST}:${existing_port}/${config_webBasePath}${plain}"
             else
                 # If a cert already exists, just show the access URL
                 echo -e "${green}访问地址： https://${server_ip}:${existing_port}/${config_webBasePath}${plain}"
@@ -803,7 +829,9 @@ config_after_install() {
             echo -e "${yellow}Let's Encrypt 现在同时支持域名和 IP 地址！${plain}"
             echo ""
             prompt_and_setup_ssl "${existing_port}" "${existing_webBasePath}" "${server_ip}"
-            echo -e "${green}访问地址：  https://${SSL_HOST}:${existing_port}/${existing_webBasePath}${plain}"
+            local scheme3="https"
+            [[ "${SSL_SKIPPED:-0}" = "1" ]] && scheme3="http"
+            echo -e "${green}访问地址：  ${scheme3}://${SSL_HOST}:${existing_port}/${existing_webBasePath}${plain}"
         else
             echo -e "${green}SSL 证书已配置，无需操作。${plain}"
         fi

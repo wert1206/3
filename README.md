@@ -23,6 +23,16 @@ ubuntu 22.04+
 bash <(curl -fsSL https://raw.githubusercontent.com/wert1206/3/main/install-cn.sh)
 ```
 
+### 跳过 SSL 证书
+
+安装过程中会询问证书方式，选 **4** 即跳过，面板直接用 http 访问，之后可以在面板「面板设置」里补配证书。
+
+想全自动跳过（不再出现选择提示）：
+
+```bash
+XUI_SKIP_SSL=1 bash <(curl -fsSL https://raw.githubusercontent.com/wert1206/3/main/install-cn.sh)
+```
+
 ## 项目说明
 
 | 项目 | 说明 |
