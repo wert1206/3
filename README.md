@@ -1,4 +1,7 @@
 <div align="center">
+ubuntu 22.04+
+
+
 
 
 本项目镜像自原作者仓库：`https://github.com/V2RaySSR/3x-ui-cn-installer`（原作者 V2RaySSR）
