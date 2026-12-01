@@ -1,6 +1,9 @@
 <div align="center">
 ubuntu 22.04+
-
+都是复制过来的，不是本人的，我啥都不会
+都是复制过来的，不是本人的，我啥都不会
+They are all copied, not mine. I don't know anything
+They are all copied, not mine. I don't know anything
 
 
 
